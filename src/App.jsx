@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import Nav from './components/Nav/Nav';
 import Hero from './components/Hero/Hero';
 import Projects from './components/Projects/Projects';
@@ -10,6 +10,8 @@ import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 import ProjectPage from './components/ProjectPage/ProjectPage';
 import { projects } from './data/portfolioData';
+
+const Backdrop3D = lazy(() => import('./components/Backdrop3D/Backdrop3D'));
 
 const BASE_TITLE = 'Aayush Kumar | Full Stack Software Engineer';
 
@@ -78,6 +80,9 @@ export default function App() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <Backdrop3D />
+      </Suspense>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
