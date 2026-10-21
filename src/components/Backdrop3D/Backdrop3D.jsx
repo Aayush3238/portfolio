@@ -6,6 +6,9 @@ import './Backdrop3D.css';
 const INK = '#0c0c0d';
 const ACCENT = '#e8451f';
 
+const SPREAD_X = 12;
+const SPREAD_Y = 8.5;
+
 const SHAPES = [
   () => new THREE.IcosahedronGeometry(1, 0),
   () => new THREE.OctahedronGeometry(1, 0),
@@ -41,8 +44,8 @@ function WireNodes({ nodes, reduced }) {
       if (!mesh) return;
       mesh.rotation.x = node.rotation[0] + t * node.speed * 0.55;
       mesh.rotation.y = node.rotation[1] + t * node.speed;
-      mesh.position.y = node.position[1] + Math.sin(t * node.drift + i * 1.7) * 0.4;
-      mesh.position.x = node.position[0] + Math.cos(t * node.drift * 0.7 + i) * 0.3;
+      mesh.position.y = node.ny * SPREAD_Y + Math.sin(t * node.drift + i * 1.7) * 0.4;
+      mesh.position.x = node.nx * SPREAD_X + Math.cos(t * node.drift * 0.7 + i) * 0.3;
     });
 
     const p = scrollProgress();
@@ -62,7 +65,7 @@ function WireNodes({ nodes, reduced }) {
             meshRefs.current[i] = el;
           }}
           geometry={edges[node.geoIndex]}
-          position={node.position}
+          position={[node.nx * SPREAD_X, node.ny * SPREAD_Y, node.z]}
           rotation={node.rotation}
           scale={node.size}
         >
@@ -159,7 +162,9 @@ export default function Backdrop3D() {
     return Array.from({ length: count }, (_, i) => ({
       geoIndex: Math.floor(rand() * SHAPES.length),
       size: 0.4 + rand() * 0.95,
-      position: [(rand() - 0.5) * 24, (rand() - 0.5) * 17, (rand() - 0.5) * 14 - 2],
+      nx: rand() * 2 - 1,
+      ny: rand() * 2 - 1,
+      z: rand() * 14 - 9,
       rotation: [rand() * Math.PI, rand() * Math.PI, rand() * Math.PI],
       speed: 0.07 + rand() * 0.16,
       drift: 0.12 + rand() * 0.3,
