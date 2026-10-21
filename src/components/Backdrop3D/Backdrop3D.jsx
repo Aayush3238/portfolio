@@ -1,13 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import './Backdrop3D.css';
 
 const INK = '#0c0c0d';
 const ACCENT = '#e8451f';
 
-const SPREAD_X = 12;
-const SPREAD_Y = 8.5;
+const CAM_Z = 12;
+const CAM_FOV = 50;
+const REF_ASPECT = 1.6;
+const HALF_H = CAM_Z * Math.tan((CAM_FOV * Math.PI) / 360);
+const REF_H = HALF_H * 2;
+const REF_W = REF_H * REF_ASPECT;
+const FIT_MIN = 0.3;
+const FIT_MAX = 1.15;
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function fitFor(viewportWidth) {
+  return clamp(viewportWidth / REF_W, FIT_MIN, FIT_MAX);
+}
 
 const SHAPES = [
   () => new THREE.IcosahedronGeometry(1, 0),
@@ -36,24 +50,34 @@ function WireNodes({ nodes, reduced }) {
   const edges = useMemo(() => SHAPES.map((make) => new THREE.EdgesGeometry(make())), []);
 
   useFrame((state) => {
-    if (reduced) return;
-    const t = state.clock.getElapsedTime();
+    const { viewport, clock } = state;
+    const fit = fitFor(viewport.width);
+    const spreadX = viewport.width * 0.62;
+    const spreadY = viewport.height * 0.62;
 
     nodes.forEach((node, i) => {
       const mesh = meshRefs.current[i];
       if (!mesh) return;
+      const t = clock.getElapsedTime();
+      mesh.scale.setScalar(node.size * fit);
+      mesh.position.x = node.nx * spreadX;
+      mesh.position.y = node.ny * spreadY;
+      mesh.position.z = node.z;
+      if (reduced) {
+        mesh.rotation.set(node.rotation[0], node.rotation[1], node.rotation[2]);
+        return;
+      }
       mesh.rotation.x = node.rotation[0] + t * node.speed * 0.55;
       mesh.rotation.y = node.rotation[1] + t * node.speed;
-      mesh.position.y = node.ny * SPREAD_Y + Math.sin(t * node.drift + i * 1.7) * 0.4;
-      mesh.position.x = node.nx * SPREAD_X + Math.cos(t * node.drift * 0.7 + i) * 0.3;
+      mesh.position.y += Math.sin(t * node.drift + i * 1.7) * 0.4 * fit;
+      mesh.position.x += Math.cos(t * node.drift * 0.7 + i) * 0.3 * fit;
     });
 
+    if (reduced || !groupRef.current) return;
     const p = scrollProgress();
-    if (groupRef.current) {
-      groupRef.current.rotation.y = p * 0.95;
-      groupRef.current.position.y = p * 5;
-      groupRef.current.position.z = -p * 7;
-    }
+    groupRef.current.rotation.y = p * 0.95;
+    groupRef.current.position.y = p * 5;
+    groupRef.current.position.z = -p * 7;
   });
 
   return (
@@ -65,7 +89,7 @@ function WireNodes({ nodes, reduced }) {
             meshRefs.current[i] = el;
           }}
           geometry={edges[node.geoIndex]}
-          position={[node.nx * SPREAD_X, node.ny * SPREAD_Y, node.z]}
+          position={[0, 0, node.z]}
           rotation={node.rotation}
           scale={node.size}
         >
@@ -180,7 +204,7 @@ export default function Backdrop3D() {
     <div className="backdrop3d" aria-hidden="true">
       <Canvas
         dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 12], fov: 50 }}
+        camera={{ position: [0, 0, CAM_Z], fov: CAM_FOV }}
         gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
         frameloop={frameloop}
       >
