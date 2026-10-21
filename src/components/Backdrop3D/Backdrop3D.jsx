@@ -15,6 +15,10 @@ const REF_W = REF_H * REF_ASPECT;
 const FIT_MIN = 0.3;
 const FIT_MAX = 1.15;
 
+const DUST_X = 14;
+const DUST_Y = 11;
+const DUST_FILL = 0.75;
+
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
@@ -111,16 +115,23 @@ function Dust({ count, reduced }) {
   const positions = useMemo(() => {
     const array = new Float32Array(count * 3);
     for (let i = 0; i < count; i += 1) {
-      array[i * 3] = (Math.random() - 0.5) * 28;
-      array[i * 3 + 1] = (Math.random() - 0.5) * 22;
+      array[i * 3] = (Math.random() - 0.5) * DUST_X * 2;
+      array[i * 3 + 1] = (Math.random() - 0.5) * DUST_Y * 2;
       array[i * 3 + 2] = (Math.random() - 0.5) * 16;
     }
     return array;
   }, [count]);
 
   useFrame((state) => {
-    if (reduced || !ref.current) return;
-    const t = state.clock.getElapsedTime();
+    if (!ref.current) return;
+    const { viewport, clock } = state;
+    ref.current.scale.set(
+      (viewport.width * DUST_FILL) / DUST_X,
+      (viewport.height * DUST_FILL) / DUST_Y,
+      1
+    );
+    if (reduced) return;
+    const t = clock.getElapsedTime();
     ref.current.rotation.y = t * 0.012;
     ref.current.position.y = scrollProgress() * 3.5;
   });
