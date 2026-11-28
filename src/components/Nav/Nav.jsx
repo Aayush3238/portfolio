@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
 import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi';
 import { personalInfo } from '../../data/portfolioData';
 import './Nav.css';
 
 const LINKS = [
   { id: 'work', label: 'Work' },
-  { id: 'lab', label: 'Lab' },
   { id: 'profile', label: 'Profile' },
   { id: 'experience', label: 'Experience' },
   { id: 'activity', label: 'Activity' },
@@ -17,9 +15,6 @@ export default function Nav({ route, scrollToSection, navigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
-
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -114,8 +109,6 @@ export default function Nav({ route, scrollToSection, navigate }) {
           </button>
         </div>
       </div>
-
-      <motion.div className="nav-progress" style={{ scaleX: progress }} aria-hidden="true" />
     </header>
   );
 }
