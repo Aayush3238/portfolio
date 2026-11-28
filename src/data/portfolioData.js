@@ -34,8 +34,42 @@ export const heroIntro = `Full stack engineer focused on clean architecture, fas
 
 export const projects = [
   {
+    slug: 'eventrelay',
+    title: 'EventRelay',
+    kicker: 'Flagship — in design',
+    tagline:
+      'Reliable webhook delivery infrastructure: at-least-once event delivery with a PostgreSQL transactional outbox, signed requests, retries and replay.',
+    status: 'In development',
+    year: '2026',
+    featured: true,
+    theme: 'dark',
+    visual: 'relay',
+    problem:
+      'Webhook delivery looks simple until it isn’t: receivers go down, workers crash mid-request, and a Redis outage silently drops jobs. Naive implementations lose events — or duplicate them without anyone noticing.',
+    approach:
+      'Designed around one rule: PostgreSQL is the source of truth, Redis only schedules work. Ingest writes the event, one delivery per subscribed endpoint and an outbox row in a single transaction. A dispatcher publishes due rows to BullMQ, and workers claim deliveries behind an expiring lease, sign each payload with HMAC-SHA256 and record every attempt.',
+    outcome:
+      'Architecture plan complete and reviewed end to end — idempotent ingest, jittered backoff, dead-lettering, crash recovery, SSRF-safe endpoints and manual replay. Implementation starts at milestone M0; no running system, metrics or benchmarks yet.',
+    notes: [
+      'Every retry, replay and recovery inserts a new outbox row in the same transaction, so a wiped Redis queue can always be rebuilt from Postgres alone.',
+      'Attempt rows are append-only history: written only while in progress, and a stale worker that lost its lease cannot overwrite them.',
+      'Receivers dedupe on X-EventRelay-Delivery-Id — at-least-once by design, exactly-once is never promised.',
+    ],
+    features: [
+      { text: 'Single-transaction ingest with Idempotency-Key dedupe across producers', status: 'planned' },
+      { text: 'Transactional outbox dispatcher with SKIP LOCKED claiming and lease-guarded workers', status: 'planned' },
+      { text: 'HMAC-SHA256 signed delivery with exponential backoff, jitter and dead-lettering', status: 'planned' },
+      { text: 'SSRF-safe endpoint validation with a pinned DNS lookup at delivery time', status: 'planned' },
+      { text: 'React dashboard for events, delivery attempts, manual replay, API keys and stats', status: 'planned' },
+    ],
+    tech: ['Node.js', 'Express', 'PostgreSQL', 'Redis', 'BullMQ', 'React', 'Docker'],
+    github: '',
+    live: '',
+  },
+  {
     slug: 'devpilot',
     title: 'DevPilot',
+    kicker: 'Priority build',
     tagline:
       'AI development workspace for repository understanding and coding-solution improvement.',
     status: 'In development',
@@ -59,37 +93,6 @@ export const projects = [
     ],
     tech: [],
     github: '',
-    live: '',
-  },
-  {
-    slug: 'codelens',
-    title: 'CodeLens',
-    tagline:
-      'AI coaching platform for competitive programming: code analysis, chat guidance and revision plans over your own solving history.',
-    status: 'Built',
-    year: '2026',
-    featured: false,
-    theme: 'dark',
-    visual: 'coach',
-    problem:
-      'Practice is fragmented — submissions, weak topics and revision plans live in different places, so progress is hard to act on.',
-    approach:
-      'Built a full-stack coach: LeetCode history is synced and stored through Prisma on PostgreSQL, cached in Redis, and analysed with the OpenAI API. The client is React 18 with Zustand and TanStack Query so sync state stays predictable.',
-    outcome:
-      'Shipped as a documented application: AI analysis and chat, dashboards, revision plans and OAuth login, with a 13-model schema and Swagger API documentation.',
-    notes: [
-      'Refresh-token auth, rate limiting and audit logging are part of the backend contract.',
-      'Charts and mastery tracking run on data the app itself records — no external analytics.',
-    ],
-    features: [
-      { text: 'Code analysis with complexity, pattern and optimisation feedback', status: 'working' },
-      { text: 'AI chat coach with stored conversations and generated revision plans', status: 'working' },
-      { text: 'LeetCode sync, GitHub stats and Google/GitHub OAuth login', status: 'working' },
-      { text: 'Dashboards for topic mastery, difficulty progression and submissions', status: 'working' },
-      { text: 'PostgreSQL + Prisma schema, Redis cache, Zod validation, Swagger docs', status: 'working' },
-    ],
-    tech: ['React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma', 'Redis', 'OpenAI API', 'Tailwind CSS'],
-    github: 'https://github.com/Aayush3238/CodeLens',
     live: '',
   },
   {
@@ -253,7 +256,7 @@ export const skillGroups = [
   {
     id: 'ai',
     title: 'AI integration',
-    note: 'Growing area — driven by shipped AI features and DevPilot.',
+    note: 'Growing area — shipped in production features, and the focus of my current systems work.',
     items: [
       'OpenAI API',
       'Gemini API',
@@ -280,43 +283,6 @@ export const principles = [
   {
     title: 'Measure, then optimize',
     desc: 'Profiling beats guesswork. I find the actual bottleneck before touching performance.',
-  },
-];
-
-/* Interactive workflow sketch shown in the Lab section.
-   These are design targets for DevPilot — not a running system. */
-export const workflowStages = [
-  {
-    id: 'map',
-    index: '01',
-    label: 'Map',
-    title: 'Read the repository',
-    desc: 'Parse structure, entry points and dependencies into a navigable graph of the codebase.',
-    logs: ['$ devpilot map ./repo', '→ indexing files', '→ graph built', '→ conventions detected'],
-  },
-  {
-    id: 'retrieve',
-    index: '02',
-    label: 'Retrieve',
-    title: 'Pull only what matters',
-    desc: 'For a given task, retrieve the files, symbols and prior decisions it actually touches.',
-    logs: ['$ devpilot ctx "fix auth refresh"', '→ 9 files matched', '→ 3 symbols in scope', '→ context packed: 6.2k tokens'],
-  },
-  {
-    id: 'plan',
-    index: '03',
-    label: 'Plan',
-    title: 'Draft against conventions',
-    desc: 'Propose an approach measured against the repository’s existing patterns instead of generic advice.',
-    logs: ['$ devpilot plan', '→ reading session/store.js', '→ 2 similar changes found', '→ plan drafted (concept)'],
-  },
-  {
-    id: 'review',
-    index: '04',
-    label: 'Review',
-    title: 'Check before it lands',
-    desc: 'Compare the proposed change against tests, contracts and review rules before anything is merged.',
-    logs: ['$ devpilot review', '→ contract check: pending', '→ tests: not run', '→ status: concept only'],
   },
 ];
 
