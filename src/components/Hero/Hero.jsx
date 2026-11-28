@@ -4,9 +4,7 @@ import SystemMap from '../SystemMap/SystemMap';
 import Counter from '../Counter/Counter';
 import './Hero.css';
 
-const [line2Lead = '', line2Accent = '', line2Tail = ''] = heroHeadline.line2.split(
-  /(smarter\.?)/i
-);
+const [line2Lead = '', line2Accent = '', line2Tail = ''] = heroHeadline.line2.split(/(AI)/);
 
 const liveCount = projects.filter((project) => project.status === 'Live').length;
 const cgpa = education[0]?.detail?.match(/[\d.]+/)?.[0] ?? '';
