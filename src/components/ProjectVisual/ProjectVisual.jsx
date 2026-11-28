@@ -2,10 +2,10 @@ import './ProjectVisual.css';
 
 const CAPTION = {
   repo: 'Interface sketch — repository map',
-  coach: 'Interface sketch — progress dashboard',
   marketplace: 'Interface sketch — listing and chat',
   media: 'Interface sketch — delivery dashboard',
   csv: 'Interface sketch — mapping preview',
+  relay: 'Architecture sketch — delivery pipeline',
 };
 
 function Frame({ variant, children }) {
@@ -23,32 +23,39 @@ function Frame({ variant, children }) {
 }
 
 export default function ProjectVisual({ variant = 'repo' }) {
-  if (variant === 'coach') {
+  if (variant === 'relay') {
     return (
-      <Frame variant="coach">
-        <div className="pv-coach">
-          <div className="pv-side">
-            <span className="pv-line w70" />
-            <span className="pv-line w50" />
-            <span className="pv-line w60" />
-            <span className="pv-line w40" />
+      <Frame variant="relay">
+        <div className="pv-relay">
+          <ol className="pv-pipe">
+            {[
+              { k: '01', t: 'Event', w: 'w70' },
+              { k: '02', t: 'Outbox', w: 'w55' },
+              { k: '03', t: 'Worker', w: 'w65' },
+              { k: '04', t: 'Endpoint', w: 'w45' },
+            ].map((step) => (
+              <li key={step.k}>
+                <span className="mono pv-pipe-k">{step.k}</span>
+                <span className="mono pv-pipe-t">{step.t}</span>
+                <span className={`pv-line ${step.w}`} />
+              </li>
+            ))}
+          </ol>
+
+          <div className="pv-relay-mid">
+            <div className="pv-attempts">
+              <span className="pv-chip">500 → retry</span>
+              <span className="pv-chip">backoff 5s</span>
+              <span className="pv-chip pv-chip-accent">200 signed</span>
+            </div>
+            <div className="pv-meter">
+              <span style={{ width: '68%' }} />
+            </div>
           </div>
-          <div className="pv-main">
-            <div className="pv-stat-row">
-              <span className="pv-stat" />
-              <span className="pv-stat" />
-              <span className="pv-stat pv-stat-accent" />
-            </div>
-            <div className="pv-bars">
-              {[38, 62, 48, 80, 55, 92, 70].map((h, i) => (
-                <span key={i} style={{ height: `${h}%` }} />
-              ))}
-            </div>
-            <div className="pv-chat">
-              <span className="pv-line w60" />
-              <span className="pv-line w80 pv-line-accent" />
-              <span className="pv-line w50" />
-            </div>
+
+          <div className="pv-log">
+            <span className="mono">attempt 1 · 500 · retrying</span>
+            <span className="mono pv-log-ok">attempt 2 · 200 · succeeded</span>
           </div>
         </div>
       </Frame>
