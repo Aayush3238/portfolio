@@ -257,7 +257,7 @@ export default function Activity() {
         <header className="section-head activity-head">
           <Reveal>
             <span className="section-index activity-index">
-              <b>05</b> Activity
+              <b>04</b> Activity
             </span>
             <h2 className="section-title activity-title">
               Consistency, <em>plotted.</em>
