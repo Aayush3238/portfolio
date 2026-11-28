@@ -48,6 +48,21 @@ function scrollProgress() {
   return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
 }
 
+function makeNodes(count) {
+  const rand = makeRandom(20261015);
+  return Array.from({ length: count }, (_, i) => ({
+    geoIndex: Math.floor(rand() * SHAPES.length),
+    size: 0.4 + rand() * 0.95,
+    nx: rand() * 2 - 1,
+    ny: rand() * 2 - 1,
+    z: rand() * 14 - 9,
+    rotation: [rand() * Math.PI, rand() * Math.PI, rand() * Math.PI],
+    speed: 0.07 + rand() * 0.16,
+    drift: 0.12 + rand() * 0.3,
+    accent: i % 6 === 0,
+  }));
+}
+
 function WireNodes({ nodes, reduced }) {
   const groupRef = useRef();
   const meshRefs = useRef([]);
@@ -153,17 +168,25 @@ function Dust({ count, reduced }) {
   );
 }
 
-function Scene({ nodes, dust, reduced }) {
+function Scene({ reduced }) {
+  const width = useThree((state) => state.size.width);
+  const height = useThree((state) => state.size.height);
+  const fit = fitFor(REF_H * (width / Math.max(1, height)));
+  const span = clamp((fit - FIT_MIN) / (1 - FIT_MIN), 0, 1);
+  const nodeCount = Math.round(11 + 7 * span);
+  const dustCount = Math.round(120 + 140 * span);
+  const nodes = useMemo(() => makeNodes(nodeCount), [nodeCount]);
+
   return (
     <>
       <WireNodes nodes={nodes} reduced={reduced} />
-      <Dust count={dust} reduced={reduced} />
+      <Dust count={dustCount} reduced={reduced} />
     </>
   );
 }
 
 export default function Backdrop3D() {
-  const [state, setState] = useState({ webgl: false, reduced: false, mobile: false });
+  const [state, setState] = useState({ webgl: false, reduced: false });
   const [frameloop, setFrameloop] = useState('always');
 
   useEffect(() => {
@@ -174,7 +197,6 @@ export default function Backdrop3D() {
       setState({
         webgl: Boolean(gl),
         reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-        mobile: window.matchMedia('(max-width: 640px)').matches,
       });
     } catch {
       setState((s) => ({ ...s, webgl: false }));
@@ -191,24 +213,6 @@ export default function Backdrop3D() {
     return () => document.removeEventListener('visibilitychange', update);
   }, [state.reduced]);
 
-  const nodes = useMemo(() => {
-    const rand = makeRandom(20261015);
-    const count = state.mobile ? 10 : 18;
-    return Array.from({ length: count }, (_, i) => ({
-      geoIndex: Math.floor(rand() * SHAPES.length),
-      size: 0.4 + rand() * 0.95,
-      nx: rand() * 2 - 1,
-      ny: rand() * 2 - 1,
-      z: rand() * 14 - 9,
-      rotation: [rand() * Math.PI, rand() * Math.PI, rand() * Math.PI],
-      speed: 0.07 + rand() * 0.16,
-      drift: 0.12 + rand() * 0.3,
-      accent: i % 6 === 0,
-    }));
-  }, [state.mobile]);
-
-  const dust = state.mobile ? 120 : 260;
-
   if (!state.webgl) return null;
 
   return (
@@ -219,7 +223,7 @@ export default function Backdrop3D() {
         gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
         frameloop={frameloop}
       >
-        <Scene nodes={nodes} dust={dust} reduced={state.reduced} />
+        <Scene reduced={state.reduced} />
       </Canvas>
     </div>
   );
