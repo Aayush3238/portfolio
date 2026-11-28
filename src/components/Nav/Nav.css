@@ -120,14 +120,7 @@
 }
 
 .nav-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left center;
+  display: none;
 }
 
 @media (max-width: 940px) {
