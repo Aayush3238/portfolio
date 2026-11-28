@@ -52,13 +52,84 @@
   font-weight: 500;
 }
 
+/* ---------- masked line reveal ---------- */
+
+.hero-mask {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.js .hero-line {
+  display: block;
+  transform: translateY(115%);
+  transition: transform 1.05s var(--ease) var(--ld, 0s);
+}
+
 .hero-line {
   display: block;
+}
+
+.hero-mask + .hero-mask {
+  --ld: 0.14s;
+}
+
+.js.is-entered .hero-line {
+  transform: translateY(0);
 }
 
 .hero-line em {
   font-style: italic;
   color: var(--accent);
+}
+
+.hero-line-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.hero-line-outline em {
+  color: transparent;
+  -webkit-text-stroke-color: var(--accent);
+}
+
+@supports not (-webkit-text-stroke: 1px currentColor) {
+  .hero-line-outline,
+  .hero-line-outline em {
+    color: var(--ink);
+  }
+}
+
+.js .hero-mask.has-field::before {
+  content: '';
+  position: absolute;
+  inset: 0.06em 0 0.04em 0;
+  background: rgba(232, 69, 31, 0.16);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s var(--ease) 0.5s;
+  z-index: -1;
+}
+
+.js.is-entered .hero-mask.has-field::before {
+  transform: scaleX(1);
+}
+
+/* ---------- generic entrance ---------- */
+
+.js .hero-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.85s var(--ease) var(--d, 0s), transform 0.85s var(--ease) var(--d, 0s);
+}
+
+.js.is-entered .hero-in {
+  opacity: 1;
+  transform: none;
+}
+
+.js .hero-in {
+  will-change: opacity, transform;
 }
 
 .hero-intro {
@@ -115,6 +186,43 @@
   color: var(--muted);
 }
 
+/* ---------- proof numbers ---------- */
+
+.hero-proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(44px, 6vw, 76px);
+  border-top: 1px solid var(--line);
+}
+
+.hero-proof li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(18px, 2.4vw, 30px) clamp(14px, 2vw, 26px) 0;
+  border-left: 1px solid var(--line);
+}
+
+.hero-proof li:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.hero-proof b {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-proof span {
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
 /* ---------- foot rail ---------- */
 
 .hero-foot {
@@ -167,5 +275,37 @@
 
   .hero-links {
     gap: 10px 18px;
+  }
+
+  .hero-proof {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-proof li {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-left: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-proof li:first-child {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-line,
+  .js .hero-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .js .hero-mask.has-field::before {
+    transform: scaleX(1) !important;
+    transition: none !important;
   }
 }
