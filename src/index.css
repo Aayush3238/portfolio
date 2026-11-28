@@ -59,7 +59,9 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  /* clip (not hidden) — `hidden` creates a scroll container and breaks
+     the sticky stacking panels in the Selected work section */
+  overflow-x: clip;
 }
 
 /* fine paper grain — static, cheap, no blend modes */
@@ -209,7 +211,26 @@ textarea {
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--line);
+  background-color: var(--line);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0 100%;
+}
+
+/* the index rule fills with ink-to-vermilion as the section enters the frame */
+@supports (animation-timeline: view()) {
+  .section-index::after {
+    animation: section-rule-sweep linear both;
+    animation-timeline: view();
+    animation-range: entry 8% cover 32%;
+  }
+}
+
+@keyframes section-rule-sweep {
+  to {
+    background-size: 100% 100%;
+  }
 }
 
 .section-index b {
