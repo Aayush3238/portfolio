@@ -1,4 +1,31 @@
+.exp-list {
+  position: relative;
+  padding-left: clamp(28px, 4vw, 44px);
+}
+
+.exp-spine,
+.exp-spine-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+}
+
+.exp-spine {
+  bottom: 0;
+  background: var(--line);
+}
+
+.exp-spine-fill {
+  background: var(--accent);
+  transform-origin: top center;
+  transform: scaleY(var(--p, 0));
+  height: 100%;
+  will-change: transform;
+}
+
 .exp-item {
+  position: relative;
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
   gap: clamp(18px, 4vw, 64px);
@@ -6,8 +33,37 @@
   border-top: 1px solid var(--line);
 }
 
-.exp-item:last-child {
-  border-bottom: 1px solid var(--line);
+.exp-list .exp-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.exp-list .exp-item:last-child {
+  border-bottom: none;
+}
+
+/* dot on the spine */
+.exp-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * clamp(28px, 4vw, 44px));
+  top: clamp(34px, 4vw, 54px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  transform: translateX(-3px);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.exp-list .exp-item:first-child::before {
+  top: 6px;
+}
+
+.exp-item:hover::before {
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .exp-when {
