@@ -16,7 +16,7 @@ export default function Profile() {
         <header className="section-head">
           <Reveal>
             <span className="section-index">
-              <b>03</b> Profile
+              <b>02</b> Profile
             </span>
             <h2 className="section-title">
               Building useful things, <em>end to end.</em>
@@ -39,8 +39,8 @@ export default function Profile() {
             <p className="profile-body">
               Most of my work lands in the same place: a backend with clear contracts, an interface
               that stays out of the way, and — increasingly — AI features that earn their spot
-              rather than being bolted on. I&apos;m currently exploring how agents and retrieval
-              fit into everyday developer tools, which is what DevPilot is for.
+              rather than being bolted on. I&apos;m currently focused on delivery and reliability
+              infrastructure, where the failure cases matter as much as the happy path.
             </p>
 
             <dl className="profile-facts">
