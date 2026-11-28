@@ -9,7 +9,7 @@
   transition: border-color 0.35s var(--ease);
 }
 
-.work-featured .pv {
+.stack-card .pv {
   --pv-bg: #111114;
   --pv-line: rgba(242, 238, 228, 0.16);
   --pv-strong: rgba(242, 238, 228, 0.34);
@@ -40,7 +40,7 @@
   color: var(--muted);
 }
 
-.work-featured .pv-bar-label {
+.stack-card .pv-bar-label {
   color: var(--panel-muted);
 }
 
@@ -97,59 +97,81 @@
   margin-bottom: 12px;
 }
 
-/* ---------- coach ---------- */
+/* ---------- relay ---------- */
 
-.pv-coach {
-  display: grid;
-  grid-template-columns: 58px 1fr;
+.pv-relay {
+  display: flex;
+  flex-direction: column;
   gap: 16px;
 }
 
-.pv-side {
-  border-right: 1px solid var(--pv-line);
-  padding-right: 12px;
-}
-
-.pv-main {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.pv-stat-row {
+.pv-pipe {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.pv-stat {
-  height: 32px;
+  grid-template-columns: repeat(4, 1fr);
   border: 1px solid var(--pv-line);
 }
 
-.pv-stat-accent {
-  border-color: var(--accent);
+.pv-pipe li {
+  padding: 12px 10px;
+  border-right: 1px solid var(--pv-line);
 }
 
-.pv-bars {
+.pv-pipe li:last-child {
+  border-right: none;
+}
+
+.pv-pipe-k {
+  display: block;
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.pv-pipe-t {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pv-strong);
+  margin-bottom: 12px;
+}
+
+.pv-pipe .pv-line {
+  margin-bottom: 0;
+}
+
+.pv-relay-mid {
   display: flex;
-  align-items: flex-end;
-  gap: 7px;
-  height: 66px;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.pv-bars span {
-  flex: 1;
-  background: var(--pv-line);
+.pv-attempts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.pv-bars span:nth-child(6) {
-  background: var(--accent);
-}
-
-.pv-chat {
+.pv-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   border-top: 1px solid var(--pv-line);
   padding-top: 12px;
+}
+
+.pv-log span {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pv-log-ok {
+  color: var(--accent) !important;
 }
 
 /* ---------- marketplace ---------- */
