@@ -4,14 +4,8 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #8B5CF6, #22D3EE, #8B5CF6);
-  background-size: 200% 100%;
-  animation: shimmer 2s linear infinite;
-  transform-origin: 0%;
-  z-index: 10001;
-}
-
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  background: var(--accent);
+  transform-origin: 0 50%;
+  z-index: 1200;
+  will-change: transform;
 }
