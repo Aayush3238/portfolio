@@ -7,125 +7,80 @@ import './Projects.css';
 const statusClass = (status) =>
   `status ${status === 'Live' ? 'status-live' : ''} work-status`;
 
-function Featured({ project, scrollToSection }) {
+function Panel({ project, index, navigate }) {
   return (
-    <Reveal className="work-featured">
-      <article className="featured">
-        <header className="featured-head">
-          <span className="mono featured-kicker">Priority build</span>
-          <span className={statusClass(project.status)}>{project.status}</span>
-        </header>
-
-        <div className="featured-grid">
-          <div className="featured-copy">
-            <span className="featured-index">01</span>
-            <h3 className="featured-title">{project.title}</h3>
-            <p className="featured-tagline">{project.tagline}</p>
-
-            <div className="featured-blocks">
-              <div className="featured-block">
-                <span className="mono featured-label">Problem</span>
-                <p>{project.problem}</p>
+    <article
+      className={`stack-panel ${project.featured ? 'stack-panel-featured' : ''}`}
+      style={{ '--i': index }}
+    >
+      <div className="container stack-inner">
+        <div className="stack-card">
+          <div className="stack-meta">
+            <div className="stack-top">
+              <span className="stack-index">{String(index + 1).padStart(2, '0')}</span>
+              <div className="stack-heading">
+                {project.kicker && <span className="mono stack-kicker">{project.kicker}</span>}
+                <h3 className="stack-title">{project.title}</h3>
               </div>
-              <div className="featured-block">
-                <span className="mono featured-label">Approach</span>
-                <p>{project.approach}</p>
+              <div className="stack-tags">
+                <span className={statusClass(project.status)}>{project.status}</span>
+                <span className="mono stack-year">{project.year}</span>
               </div>
             </div>
 
-            <ul className="featured-features">
-              {project.features.map((feature) => (
-                <li key={feature.text} data-status={feature.status}>
-                  <span className="mono feature-status">
-                    {feature.status === 'working' ? 'built' : 'planned'}
-                  </span>
-                  {feature.text}
-                </li>
-              ))}
-            </ul>
+            <p className="stack-statement">{project.tagline}</p>
+            <p className="stack-summary">{project.problem}</p>
 
-            <div className="featured-actions">
-              <button className="btn btn-accent" onClick={() => scrollToSection('lab')}>
-                Open the lab
+            {project.tech.length > 0 && (
+              <ul className="stack-tech">
+                {project.tech.map((tech) => (
+                  <li key={tech} className="tag">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="stack-actions">
+              <button
+                className="btn btn-accent"
+                onClick={() => navigate(`#/project/${project.slug}`)}
+              >
+                Case study <FiArrowUpRight size={14} />
               </button>
-              <span className="mono featured-note">
-                {project.tech.length ? project.tech.join(' · ') : 'No stack published yet'}
-              </span>
+              {project.github && (
+                <a
+                  className="arrow-link"
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub <FiGithub size={14} />
+                </a>
+              )}
+              {project.live && (
+                <a
+                  className="arrow-link"
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live <FiArrowUpRight size={14} />
+                </a>
+              )}
             </div>
           </div>
 
-          <div className="featured-visual">
+          <div className="stack-visual">
             <ProjectVisual variant={project.visual} />
           </div>
         </div>
-      </article>
-    </Reveal>
+      </div>
+    </article>
   );
 }
 
-function Row({ project, index, flip, navigate }) {
-  return (
-    <Reveal as="article" className={`work-row ${flip ? 'work-row-flip' : ''}`}>
-      <span className="work-row-num">{String(index).padStart(2, '0')}</span>
-
-      <div className="work-row-body">
-        <div className="work-row-meta">
-          <span className={statusClass(project.status)}>{project.status}</span>
-          <span className="mono work-row-year">{project.year}</span>
-        </div>
-
-        <h3 className="work-row-title">{project.title}</h3>
-        <p className="work-row-tagline">{project.tagline}</p>
-        <p className="work-row-problem">{project.problem}</p>
-
-        {project.tech.length > 0 && (
-          <ul className="work-row-tech">
-            {project.tech.map((tech) => (
-              <li key={tech} className="tag">
-                {tech}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="work-row-actions">
-          <button className="arrow-link" onClick={() => navigate(`#/project/${project.slug}`)}>
-            Case study <FiArrowUpRight size={14} />
-          </button>
-          {project.github && (
-            <a
-              className="arrow-link"
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub <FiGithub size={14} />
-            </a>
-          )}
-          {project.live && (
-            <a
-              className="arrow-link"
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live <FiArrowUpRight size={14} />
-            </a>
-          )}
-        </div>
-      </div>
-
-      <div className="work-row-visual">
-        <ProjectVisual variant={project.visual} />
-      </div>
-    </Reveal>
-  );
-}
-
-export default function Projects({ navigate, scrollToSection }) {
-  const featured = projects.filter((project) => project.featured);
-  const rest = projects.filter((project) => !project.featured);
-
+export default function Projects({ navigate }) {
   return (
     <section id="work" className="section work">
       <div className="container">
@@ -140,27 +95,17 @@ export default function Projects({ navigate, scrollToSection }) {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="section-note">
-              Two products live in production, two AI tools built end to end, and one platform
-              still being designed. Each case study states what actually works.
+              Two products live in production, one AI tool built end to end, and two systems still
+              being designed. Each case study states what actually works.
             </p>
           </Reveal>
         </header>
+      </div>
 
-        <div className="work-list">
-          {featured.map((project) => (
-            <Featured key={project.slug} project={project} scrollToSection={scrollToSection} />
-          ))}
-
-          {rest.map((project, i) => (
-            <Row
-              key={project.slug}
-              project={project}
-              index={i + 2}
-              flip={i % 2 === 1}
-              navigate={navigate}
-            />
-          ))}
-        </div>
+      <div className="work-stack">
+        {projects.map((project, index) => (
+          <Panel key={project.slug} project={project} index={index} navigate={navigate} />
+        ))}
       </div>
     </section>
   );
