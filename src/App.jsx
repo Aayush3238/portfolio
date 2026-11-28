@@ -15,7 +15,7 @@ import { projects } from './data/portfolioData';
 
 const Backdrop3D = lazy(() => import('./components/Backdrop3D/Backdrop3D'));
 
-const BASE_TITLE = 'Aayush Kumar | Full Stack Software Engineer';
+const BASE_TITLE = 'Aayush Kumar | Full Stack Developer building AI-powered tools';
 
 function parseRoute(hash) {
   const match = /^#\/project\/([a-z0-9-]+)/i.exec(hash || '');
