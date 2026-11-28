@@ -26,8 +26,8 @@ export const personalInfo = {
 };
 
 export const heroHeadline = {
-  line1: 'I build software.',
-  line2: 'Then make it smarter.',
+  line1: 'I build full-stack products.',
+  line2: 'Then add AI where it helps.',
 };
 
 export const heroIntro = `Full stack engineer focused on clean architecture, fast interfaces, and systems that hold up under real usage. Currently exploring how LLMs and agents fit into everyday developer tools.`;
