@@ -1,194 +1,109 @@
-import { useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
-import { FiArrowUpRight, FiCheck, FiLoader, FiCopy } from 'react-icons/fi';
+import { useState } from 'react';
 import { personalInfo, socials } from '../../data/portfolioData';
 import Reveal from '../Reveal/Reveal';
 import './Contact.css';
 
-const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT;
-
 export default function Contact() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
-  const reduce = useReducedMotion();
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
-  const [copied, setCopied] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
 
-  const handleChange = (event) => {
-    setFormData({ ...formData, [event.target.name]: event.target.value });
-  };
+  const update = (key) => (event) => setForm((prev) => ({ ...prev, [key]: event.target.value }));
 
-  const handleSubmit = async (event) => {
+  const submit = (event) => {
     event.preventDefault();
-    if (!FORMSPREE_ENDPOINT) {
-      setStatus('error');
-      return;
-    }
-    setStatus('sending');
-    try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      if (!res.ok) throw new Error('Failed');
-      setStatus('sent');
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setStatus('idle'), 4000);
-    } catch {
-      setStatus('error');
-      setTimeout(() => setStatus('idle'), 4000);
-    }
-  };
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(personalInfo.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch {
-      setCopied(false);
-    }
+    const subject = encodeURIComponent(`Portfolio signal — ${form.name || 'Hello'}`);
+    const body = encodeURIComponent(
+      `${form.message || 'Hi Aayush,'}\n\n— ${form.name || '(name)'}\n${form.email || ''}`,
+    );
+    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
   };
 
   return (
-    <section id="contact" className="section contact" ref={ref}>
+    <section className="section contact" id="contact">
       <div className="container">
-        <Reveal>
-          <span className="section-index">
-              <b>05</b> Contact
-          </span>
-        </Reveal>
-
-        <div className="contact-head">
-          <motion.h2
-            className="contact-title"
-            initial={reduce ? {} : { opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Let&apos;s build something <em>that lasts.</em>
-          </motion.h2>
-
-          <motion.div
-            className="contact-side"
-            initial={reduce ? {} : { opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="status status-live">Open to SDE, Full-Stack &amp; AI roles</span>
-            <p>
-              Internship, full-time role, or a product that needs building — send a note and I&apos;ll
-              reply.
-            </p>
-          </motion.div>
+        <div className="section-index">
+          <b>05</b> / SIGNAL
         </div>
+
+        <Reveal>
+          <h2 className="contact-title">
+            Let&apos;s build
+            <br />
+            <span className="contact-outline">something</span>
+            <br />
+            real<span className="sig">.</span>
+          </h2>
+          <p className="contact-note">
+            {personalInfo.availability}. Full-stack roles, AI product work, or a conversation about
+            agents that actually earn their keep.
+          </p>
+        </Reveal>
 
         <div className="contact-grid">
           <Reveal className="contact-direct">
-            <span className="mono contact-label">Direct</span>
-            <button
-              className="contact-email"
-              onClick={copyEmail}
-              title="Copy email address"
-              type="button"
-            >
-              {personalInfo.email}
-              <FiCopy className="contact-email-icon" size={18} aria-hidden="true" />
-            </button>
-            <span className={`mono contact-copied ${copied ? 'is-on' : ''}`} role="status">
-              {copied ? 'Copied to clipboard' : ' '}
-            </span>
-
-            <ul className="contact-socials">
+            <span className="mono muted">DIRECT LINE / 001</span>
+            <a className="contact-email" href={`mailto:${personalInfo.email}`}>
+              {personalInfo.email} <span aria-hidden="true">↗</span>
+            </a>
+            <div className="contact-meta mono-sm">
+              <span>BASE — {personalInfo.location}</span>
+              <span>PHONE — {personalInfo.phone}</span>
+              <span>STATUS — OPEN TO WORK</span>
+            </div>
+            <div className="contact-socials">
               {socials.map((social) => (
-                <li key={social.key}>
-                  <a href={social.url} target="_blank" rel="noopener noreferrer">
-                    <span className="mono contact-social-index">
-                      {social.label === 'GitHub'
-                        ? '01'
-                        : social.label === 'LinkedIn'
-                          ? '02'
-                          : '03'}
-                    </span>
-                    <span className="contact-social-label">{social.label}</span>
-                    <span className="contact-social-handle">
-                      {social.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-                    </span>
-                    <FiArrowUpRight size={18} />
-                  </a>
-                </li>
+                <a
+                  className="arrow-link mono"
+                  href={social.url}
+                  key={social.key}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {social.label} ↗
+                </a>
               ))}
-            </ul>
+              <a className="arrow-link mono" href={personalInfo.resumePath} target="_blank" rel="noopener noreferrer">
+                Résumé ↗
+              </a>
+            </div>
           </Reveal>
 
-          <Reveal delay={0.12} className="contact-form-wrap">
-            <span className="mono contact-label">Or send a message</span>
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="field-row">
-                <div className="field">
-                  <label htmlFor="name">Name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    autoComplete="name"
-                    placeholder="Your name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-                <div className="field">
-                  <label htmlFor="email">Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    autoComplete="email"
-                    placeholder="you@company.com"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="field">
-                <label htmlFor="message">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="5"
-                  placeholder="What are you building?"
-                  value={formData.message}
-                  onChange={handleChange}
+          <Reveal className="contact-panel corners" delay={0.1}>
+            <div className="contact-panel-head mono">
+              <span>TRANSMISSION / COMPOSE</span>
+              <span className="dot dot-pulse" />
+            </div>
+            <form className="contact-form" onSubmit={submit}>
+              <label>
+                <span className="mono-sm muted">NAME</span>
+                <input value={form.name} onChange={update('name')} placeholder="Your name" required />
+              </label>
+              <label>
+                <span className="mono-sm muted">EMAIL</span>
+                <input
+                  type="email"
+                  value={form.email}
+                  onChange={update('email')}
+                  placeholder="you@company.com"
                   required
                 />
-              </div>
-
-              <button
-                type="submit"
-                className={`btn contact-submit ${status === 'sent' ? 'is-sent' : ''} ${
-                  status === 'error' ? 'is-error' : ''
-                }`}
-                disabled={status === 'sending'}
-              >
-                {status === 'sending' && (
-                  <>
-                    <FiLoader className="contact-spin" /> Sending
-                  </>
-                )}
-                {status === 'sent' && (
-                  <>
-                    <FiCheck /> Message sent
-                  </>
-                )}
-                {status === 'error' && <>Something failed — email me instead</>}
-                {status === 'idle' && <>Send message</>}
+              </label>
+              <label>
+                <span className="mono-sm muted">MESSAGE</span>
+                <textarea
+                  rows="4"
+                  value={form.message}
+                  onChange={update('message')}
+                  placeholder="What are we building?"
+                  required
+                />
+              </label>
+              <button className="btn btn-solid" type="submit">
+                Open mail client <span aria-hidden="true">↗</span>
               </button>
             </form>
+            <span className="mono-sm muted contact-disclaimer">
+              COMPOSES A LOCAL MESSAGE — NOTHING IS SENT FROM THIS PAGE.
+            </span>
           </Reveal>
         </div>
       </div>

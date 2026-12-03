@@ -1,111 +1,80 @@
 import { projects } from '../../data/portfolioData';
 import Reveal from '../Reveal/Reveal';
-import ProjectVisual from '../ProjectVisual/ProjectVisual';
-import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import './Projects.css';
 
-const statusClass = (status) =>
-  `status ${status === 'Live' ? 'status-live' : ''} work-status`;
-
-function Panel({ project, index, navigate }) {
-  return (
-    <article
-      className={`stack-panel ${project.featured ? 'stack-panel-featured' : ''}`}
-      style={{ '--i': index }}
-    >
-      <div className="container stack-inner">
-        <div className="stack-card">
-          <div className="stack-meta">
-            <div className="stack-top">
-              <span className="stack-index">{String(index + 1).padStart(2, '0')}</span>
-              <div className="stack-heading">
-                {project.kicker && <span className="mono stack-kicker">{project.kicker}</span>}
-                <h3 className="stack-title">{project.title}</h3>
-              </div>
-              <div className="stack-tags">
-                <span className={statusClass(project.status)}>{project.status}</span>
-                <span className="mono stack-year">{project.year}</span>
-              </div>
-            </div>
-
-            <p className="stack-statement">{project.tagline}</p>
-            <p className="stack-summary">{project.problem}</p>
-
-            {project.tech.length > 0 && (
-              <ul className="stack-tech">
-                {project.tech.map((tech) => (
-                  <li key={tech} className="tag">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="stack-actions">
-              <button
-                className="btn btn-accent"
-                onClick={() => navigate(`#/project/${project.slug}`)}
-              >
-                Case study <FiArrowUpRight size={14} />
-              </button>
-              {project.github && (
-                <a
-                  className="arrow-link"
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub <FiGithub size={14} />
-                </a>
-              )}
-              {project.live && (
-                <a
-                  className="arrow-link"
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Live <FiArrowUpRight size={14} />
-                </a>
-              )}
-            </div>
-          </div>
-
-          <div className="stack-visual">
-            <ProjectVisual variant={project.visual} />
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
+const STATUS = {
+  Live: { label: 'LIVE', className: 'status status-live' },
+  Built: { label: 'BUILT', className: 'status' },
+  'In development': { label: 'BUILDING', className: 'status status-build' },
+};
 
 export default function Projects({ navigate }) {
   return (
-    <section id="work" className="section work">
+    <section className="section work" id="work">
       <div className="container">
-        <header className="section-head">
-          <Reveal>
-            <span className="section-index">
-              <b>01</b> Selected work
-            </span>
+        <div className="section-head">
+          <div>
+            <div className="section-index">
+              <b>02</b> / SYSTEMS
+            </div>
             <h2 className="section-title">
-              Shipped, built, and <em>in progress.</em>
+              Selected systems, <em>not slides.</em>
             </h2>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="section-note">
-              Two products live in production, one AI tool built end to end, and two systems still
-              being designed. Each case study states what actually works.
-            </p>
-          </Reveal>
-        </header>
-      </div>
+          </div>
+          <p className="section-note">
+            Five builds, each documented with the problem, the decisions and the honest outcome.
+            Two are running in production; the rest are marked as such.
+          </p>
+        </div>
 
-      <div className="work-stack">
-        {projects.map((project, index) => (
-          <Panel key={project.slug} project={project} index={index} navigate={navigate} />
-        ))}
+        <div className="work-list">
+          {projects.map((project, i) => {
+            const status = STATUS[project.status] || { label: project.status, className: 'status' };
+            return (
+              <Reveal key={project.slug} delay={i * 0.04}>
+                <button
+                  className="work-row"
+                  onClick={() => navigate(`#/project/${project.slug}`)}
+                  aria-label={`Open case study: ${project.title}`}
+                >
+                  <span className="work-num mono">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="work-main">
+                    <span className="work-title">
+                      {project.title}
+                      <span className="work-year mono-sm">{project.year}</span>
+                    </span>
+                    <span className="work-tagline">{project.tagline}</span>
+                  </span>
+                  <span className="work-stack">
+                    {project.tech.length ? (
+                      <>
+                        {project.tech.slice(0, 3).map((tech) => (
+                          <span className="tag" key={tech}>
+                            {tech}
+                          </span>
+                        ))}
+                        {project.tech.length > 3 && (
+                          <span className="tag">+{project.tech.length - 3}</span>
+                        )}
+                      </>
+                    ) : (
+                      <span className="mono-sm muted">DESIGN STAGE</span>
+                    )}
+                  </span>
+                  <span className={status.className}>{status.label}</span>
+                  <span className="work-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <div className="work-foot mono-sm">
+          <span>END OF INDEX / 05 ENTRIES</span>
+          <span>CLICK ANY ROW TO OPEN THE CASE STUDY</span>
+        </div>
       </div>
     </section>
   );

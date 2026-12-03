@@ -1,50 +1,34 @@
-import { useState, useEffect } from 'react';
-import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi';
+import { useEffect, useState } from 'react';
 import { personalInfo } from '../../data/portfolioData';
 import './Nav.css';
 
 const LINKS = [
-  { id: 'work', label: 'Work' },
-  { id: 'profile', label: 'Profile' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'activity', label: 'Activity' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'profile', num: '01', label: 'PROFILE' },
+  { id: 'work', num: '02', label: 'SYSTEMS' },
+  { id: 'log', num: '03', label: 'LOG' },
+  { id: 'signals', num: '04', label: 'ACTIVITY' },
+  { id: 'contact', num: '05', label: 'SIGNAL' },
 ];
 
-export default function Nav({ route, scrollToSection, navigate }) {
-  const [scrolled, setScrolled] = useState(false);
+export default function Nav({ route, scrollToSection }) {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('');
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    if (route.name !== 'home') {
-      setActive('');
-      return undefined;
-    }
-
-    const ids = ['top', ...LINKS.map((link) => link.id)];
-    const nodes = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!nodes.length) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id === 'top' ? '' : entry.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
-    );
-
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    setOpen(false);
   }, [route.name]);
+
+  useEffect(() => {
+    document.body.classList.toggle('nav-open', open);
+    return () => document.body.classList.remove('nav-open');
+  }, [open]);
 
   const go = (id) => {
     setOpen(false);
@@ -52,63 +36,60 @@ export default function Nav({ route, scrollToSection, navigate }) {
   };
 
   return (
-    <header className={`nav ${scrolled || open ? 'nav-scrolled' : ''}`}>
-      <div className="container nav-inner">
-        <button
-          className="nav-mark"
-          onClick={() => {
-            setOpen(false);
-            navigate('#/');
-            if (window.location.hash === '#/' || window.location.hash === '') {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-          }}
-          aria-label="Back to top"
-        >
-          {personalInfo.initials}
-        </button>
+    <>
+      <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
+        <div className="nav-inner container">
+          <button className="brand" onClick={() => go('top')} aria-label="Back to top">
+            <span className="brand-mark">
+              AK<span className="brand-slash">//</span>
+            </span>
+            <span className="brand-text">
+              <b>AAYUSH KUMAR</b>
+              <small>FULL-STACK / AI ENGINEER</small>
+            </span>
+          </button>
 
-        <nav className={`nav-links ${open ? 'nav-links-open' : ''}`} aria-label="Sections">
-          {LINKS.map((link, i) => (
+          <nav className="nav-links" aria-label="Primary">
+            {LINKS.map((link) => (
+              <button className="nav-link" key={link.id} onClick={() => go(link.id)}>
+                <span className="nav-link-num">{link.num}</span>
+                {link.label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="nav-right">
+            <a className="nav-available" href={`mailto:${personalInfo.email}`}>
+              <span className="dot dot-pulse" />
+              AVAILABLE FOR WORK
+            </a>
             <button
-              key={link.id}
-              className={`nav-link ${active === link.id ? 'nav-link-active' : ''}`}
-              onClick={() => go(link.id)}
-              aria-current={active === link.id ? 'true' : undefined}
+              className={`nav-toggle ${open ? 'is-open' : ''}`}
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-label={open ? 'Close menu' : 'Open menu'}
             >
-              <span className="nav-link-index">{String(i + 1).padStart(2, '0')}</span>
+              <span />
+              <span />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className={`nav-mobile ${open ? 'is-open' : ''}`}>
+        <div className="nav-mobile-inner">
+          <span className="mono muted">INDEX / 001—005</span>
+          {LINKS.map((link) => (
+            <button className="nav-mobile-link" key={link.id} onClick={() => go(link.id)}>
+              <span className="mono sig">{link.num}</span>
               {link.label}
             </button>
           ))}
-          <a
-            className="btn btn-solid nav-resume nav-resume-mobile"
-            href={personalInfo.resumePath}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Résumé <FiArrowUpRight size={14} />
+          <a className="nav-mobile-mail mono" href={`mailto:${personalInfo.email}`}>
+            {personalInfo.email} ↗
           </a>
-        </nav>
-
-        <div className="nav-right">
-          <a
-            className="btn btn-solid nav-resume nav-resume-desktop"
-            href={personalInfo.resumePath}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Résumé <FiArrowUpRight size={14} />
-          </a>
-          <button
-            className="nav-toggle"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-          >
-            {open ? <FiX size={20} /> : <FiMenu size={20} />}
-          </button>
         </div>
       </div>
-    </header>
+    </>
   );
 }

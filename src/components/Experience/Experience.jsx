@@ -1,95 +1,64 @@
-import { useEffect, useRef } from 'react';
 import { experience, education } from '../../data/portfolioData';
 import Reveal from '../Reveal/Reveal';
 import './Experience.css';
 
-const timeline = [
-  ...experience.map((item) => ({ ...item, kind: 'work' })),
-  ...education.map((item) => ({
-    ...item,
-    kind: 'education',
-    title: item.degree,
-    date: item.date,
-  })),
-];
-
 export default function Experience() {
-  const listRef = useRef(null);
-
-  useEffect(() => {
-    const el = listRef.current;
-    if (!el) return undefined;
-
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const span = rect.height + vh * 0.5;
-      const progress = (vh * 0.72 - rect.top) / span;
-      const p = Math.max(0, Math.min(1, progress));
-      el.style.setProperty('--p', p.toFixed(4));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
-    <section id="experience" className="section experience">
+    <section className="section log" id="log">
       <div className="container">
-        <header className="section-head">
-          <Reveal>
-            <span className="section-index">
-              <b>03</b> Experience
-            </span>
+        <div className="section-head">
+          <div>
+            <div className="section-index">
+              <b>03</b> / OPERATION LOG
+            </div>
             <h2 className="section-title">
-              Where the work <em>happens.</em>
+              A record, <em>not a résumé.</em>
             </h2>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="section-note">
-              A production engineering team, real users on the other end, and a degree still in
-              progress.
-            </p>
-          </Reveal>
-        </header>
+          </div>
+          <p className="section-note">
+            Where I am now and what I am actually doing there — written as a log, because a list of
+            buzzwords would be a waste of your time.
+          </p>
+        </div>
 
-        <div className="exp-list" ref={listRef}>
-          <span className="exp-spine" aria-hidden="true" />
-          <span className="exp-spine-fill" aria-hidden="true" />
-
-          {timeline.map((item) => (
-            <Reveal
-              key={`${item.kind}-${item.title}`}
-              as="article"
-              className="exp-item"
-              margin="-40px"
-            >
-              <div className="exp-when">
-                <span className="mono exp-date">{item.date}</span>
-                <span className="mono exp-kind" data-kind={item.kind}>
-                  {item.kind === 'work' ? 'Experience' : 'Education'}
-                </span>
+        <div className="log-list">
+          {experience.map((item) => (
+            <Reveal className="log-row" key={`${item.company}-${item.title}`}>
+              <div className="log-date mono-sm">
+                <span className="log-node" aria-hidden="true" />
+                {item.date}
+                <small>{item.location}</small>
               </div>
-
-              <div>
-                <h3 className="exp-role">{item.title}</h3>
-                <p className="exp-org mono">{item.org}</p>
-                {item.desc && <p className="exp-desc">{item.desc}</p>}
-                {item.detail && <p className="mono exp-detail">{item.detail}</p>}
+              <div className="log-body">
+                <h3>
+                  {item.title} <span>@ {item.company}</span>
+                </h3>
+                <p>{item.description}</p>
+                <ul>
+                  {item.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
               </div>
             </Reveal>
           ))}
+
+          <Reveal className="log-row">
+            <div className="log-date mono-sm">
+              <span className="log-node" aria-hidden="true" />
+              2024 — 2028
+              <small>MAIT · DELHI</small>
+            </div>
+            <div className="log-body">
+              <h3>
+                {education[0].degree} <span>@ {education[0].school}</span>
+              </h3>
+              <p>
+                {education[0].date}. {education[0].detail}. Coursework and practice in data
+                structures, DBMS and object-oriented design, applied to full-stack projects.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

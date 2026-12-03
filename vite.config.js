@@ -70,8 +70,8 @@ function portfolioSeo() {
       <p>${escapeHtml(heroIntro)}</p>
       <p>Based in ${escapeHtml(personalInfo.location)}. Currently a software developer intern at Nexera and a B.Tech computer science student at ${escapeHtml(education[0].school)}, class of 2028.</p>
 
-      <h2>Selected work</h2>
-      <p>Full-stack products, real-time systems and AI-assisted tools. Two projects are live in production; two are documented designs still in development.</p>
+      <h2>Selected systems</h2>
+      <p>Full-stack products, real-time systems, generative AI and agentic tools. Two projects are live in production, one is built without a public URL, and two are documented designs still in development.</p>
       <ol>${projectList}
       </ol>
 
@@ -96,7 +96,7 @@ function portfolioSeo() {
         name: personalInfo.name,
         jobTitle: personalInfo.role,
         description:
-          'Full-stack developer building AI-assisted tools and production web products.',
+          'Full-stack engineer building generative and agentic AI systems and production web products.',
         email: `mailto:${personalInfo.email}`,
         alumniOf: {
           '@type': 'CollegeOrUniversity',

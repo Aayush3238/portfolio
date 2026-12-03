@@ -12,10 +12,11 @@
 export const personalInfo = {
   name: 'Aayush Kumar',
   initials: 'AK',
-  role: 'Full Stack Software Engineer',
+  role: 'Full-Stack & AI Engineer',
   email: 'aayushkumar3238@gmail.com',
   phone: '+91-9891157420',
-  location: 'India',
+  location: 'India · Remote',
+  availability: 'Open to SDE, full-stack & AI roles',
   resumePath: '/resume.pdf',
   github: 'https://github.com/Aayush3238',
   githubUsername: 'Aayush3238',
@@ -26,11 +27,39 @@ export const personalInfo = {
 };
 
 export const heroHeadline = {
-  line1: 'I build full-stack products.',
-  line2: 'Then add AI where it helps.',
+  line1: 'HUMAN IN',
+  line2: 'THE LOOP.',
 };
 
-export const heroIntro = `Full stack engineer focused on clean architecture, fast interfaces, and systems that hold up under real usage. Currently exploring how LLMs and agents fit into everyday developer tools.`;
+export const heroIntro = `I'm Aayush Kumar — a full-stack engineer building generative and agentic systems that survive contact with real users. SDE intern at Nexera and a computer science student at MAIT, class of 2028.`;
+
+export const heroKicker = 'OPERATOR PROFILE / 001';
+
+export const systemLine = [
+  { key: 'ID', value: 'AAYUSH_KUMAR' },
+  { key: 'ROLE', value: 'FULL-STACK / AI ENGINEER' },
+  { key: 'STATUS', value: 'ONLINE · OPEN TO WORK' },
+  { key: 'CURRENT', value: 'SDE INTERN @ NEXERA' },
+  { key: 'FOCUS', value: 'GENAI · AGENTIC SYSTEMS' },
+  { key: 'LOC', value: 'INDIA / REMOTE' },
+];
+
+export const marqueeTech = [
+  'REACT',
+  'NEXT.JS',
+  'NODE',
+  'EXPRESS',
+  'POSTGRES',
+  'REDIS',
+  'PRISMA',
+  'SOCKET.IO',
+  'SHARP',
+  'GEMINI API',
+  'OPENAI API',
+  'PYTHON',
+  'C++',
+  'DOCKER',
+];
 
 export const projects = [
   {
@@ -255,13 +284,15 @@ export const skillGroups = [
   },
   {
     id: 'ai',
-    title: 'AI integration',
-    note: 'Growing area — shipped in production features, and the focus of my current systems work.',
+    title: 'Generative & agentic AI',
+    note: 'Generative AI is shipped in production features; agentic systems are the focus of my current work.',
     items: [
       'OpenAI API',
       'Gemini API',
-      'Structured LLM output',
+      'Structured LLM output & prompt contracts',
+      'Retrieval-augmented context',
       'Agentic workflows (exploring)',
+      'Tool calling & multi-step planning (exploring)',
       'Retrieval over codebases (exploring)',
     ],
   },
@@ -291,3 +322,43 @@ export const socials = [
   { label: 'LinkedIn', url: personalInfo.linkedin, key: 'linkedin' },
   { label: 'LeetCode', url: personalInfo.leetcode, key: 'leetcode' },
 ];
+
+/* ---------- Redesign: the operator / AI narrative ---------- */
+
+export const profileCopy = [
+  `I work at the layer where an idea becomes a system: data contracts, auth flows, delivery pipelines, and the interfaces people actually touch. My shipped work covers a real-time property marketplace, a production image pipeline and an AI-assisted CSV importer.`,
+  `Right now I'm going deeper on GenAI and agentic architectures — tools that retrieve the right context, call narrow interfaces, and check their own work before a human signs off. I'm interested in the boring, important parts: validation, traces, failure modes and the boundary between what a model suggests and what a system does.`,
+];
+
+export const aiDisciplines = [
+  {
+    id: 'genai',
+    index: '01',
+    tag: 'GEN',
+    title: 'Generative AI',
+    lead: 'Models that generate, transform and understand.',
+    body: `I use LLMs where they remove real friction: structured output against an explicit schema, mapping messy inputs into strict data contracts, and retrieval that keeps an answer grounded in the document or codebase at hand. Every response is validated before it reaches the application.`,
+    stack: ['OpenAI API', 'Gemini API', 'Structured output', 'Prompt contracts', 'Validation & sanitisation'],
+    proof: 'Shipped in AiCSVImporter — batched Gemini mapping with a strict "do not invent values" contract and a report of every skipped row.',
+    level: 'Shipped',
+  },
+  {
+    id: 'agentic',
+    index: '02',
+    tag: 'AGT',
+    title: 'Agentic AI',
+    lead: 'Systems that plan, call tools and verify their work.',
+    body: `My current focus is the agent layer: breaking a task into steps, retrieving only the context a step needs, calling tools through narrow interfaces, and leaving a trace a human can inspect. I treat autonomy as a design decision, not a default — the human still sets intent and signs off on the result.`,
+    stack: ['Multi-step workflows', 'Tool calling', 'Context retrieval', 'Human-in-the-loop', 'Evaluation & tracing (exploring)'],
+    proof: 'Designing DevPilot as a repository workspace that maps code, retrieves relevant context and reviews proposed changes. No public build yet.',
+    level: 'In progress',
+  },
+];
+
+export const operatingPrinciple = {
+  label: 'OPERATING PRINCIPLE / 003',
+  title: 'The human sets intent. The agent does the legwork.',
+  body: `Every action leaves a trace, every tool call stays inside a boundary, and the final call belongs to a person. That is the system I want to build — and the reason the next stage of this site is a 3D bot of me: an interface you can actually talk to, not just scroll past.`,
+};
+
+export const agentNote = 'AGENT-01 · 3D BOT PROTOTYPE — FULL VERSION IN PROGRESS';

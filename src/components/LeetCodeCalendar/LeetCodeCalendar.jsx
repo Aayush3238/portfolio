@@ -1,5 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import './LeetCodeCalendar.css';
 
 const LEETCODE_API = 'https://leetcode-sub-endpoint.vercel.app/leetcode';
@@ -86,8 +85,6 @@ export default function LeetCodeCalendar({ username }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [tooltip, setTooltip] = useState(null);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
 
   useEffect(() => {
     const currentYear = new Date().getFullYear();
@@ -162,7 +159,7 @@ export default function LeetCodeCalendar({ username }) {
 
   if (loading) {
     return (
-      <div className="lc-calendar-container" ref={ref}>
+      <div className="lc-calendar-container">
         <div className="lc-calendar-loading">
           <div className="lc-loading-shimmer" />
           <p>Loading LeetCode activity...</p>
@@ -173,7 +170,7 @@ export default function LeetCodeCalendar({ username }) {
 
   if (error || weeks.length === 0) {
     return (
-      <div className="lc-calendar-container" ref={ref}>
+      <div className="lc-calendar-container">
         <div className="lc-calendar-fallback">
           <p>Could not load LeetCode calendar data.</p>
           <a href={`https://leetcode.com/u/${username}/`} target="_blank" rel="noopener noreferrer">
@@ -185,13 +182,7 @@ export default function LeetCodeCalendar({ username }) {
   }
 
   return (
-    <motion.div
-      className="lc-calendar-container"
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: 0.2 }}
-    >
+    <div className="lc-calendar-container">
       <div className="lc-calendar-header">
         <div className="lc-calendar-stats">
           <span className="lc-stat">
@@ -275,6 +266,6 @@ export default function LeetCodeCalendar({ username }) {
           {tooltip.text}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

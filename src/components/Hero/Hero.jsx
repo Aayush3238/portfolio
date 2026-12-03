@@ -1,58 +1,54 @@
 import { FiArrowDown, FiArrowUpRight, FiGithub, FiLinkedin } from 'react-icons/fi';
-import { heroHeadline, heroIntro, personalInfo, projects, education } from '../../data/portfolioData';
-import SystemMap from '../SystemMap/SystemMap';
-import Counter from '../Counter/Counter';
+import {
+  heroHeadline,
+  heroIntro,
+  heroKicker,
+  personalInfo,
+  systemLine,
+  projects,
+} from '../../data/portfolioData';
+import AgentAvatar from '../AgentAvatar/AgentAvatar';
 import './Hero.css';
 
-const [line2Lead = '', line2Accent = '', line2Tail = ''] = heroHeadline.line2.split(/(AI)/);
+const WAVE = [8, 14, 22, 11, 28, 17, 34, 13, 24, 9, 19, 30, 12, 21, 7];
+const liveCount = projects.filter((p) => p.status === 'Live').length;
 
-const liveCount = projects.filter((project) => project.status === 'Live').length;
-const cgpa = education[0]?.detail?.match(/[\d.]+/)?.[0] ?? '';
-
-const PROOF = [
-  { value: String(liveCount).padStart(2, '0'), label: 'products in production' },
-  { value: String(projects.length).padStart(2, '0'), label: 'projects, each documented' },
-  { value: cgpa, label: 'B.Tech CGPA · class of 2028' },
-];
-
-export default function Hero({ scrollToSection, entered }) {
+export default function Hero({ scrollToSection }) {
   return (
     <section className="hero" id="top">
-      <div className="container">
-        <div className="hero-rail hero-in" style={{ '--d': '0.4s' }}>
-          <span className="mono hero-rail-name">
-            {personalInfo.name} <span className="hero-rail-sep">/</span> {personalInfo.role}
+      <div className="container hero-inner">
+        <div className="hero-top mono">
+          <span>PORTFOLIO / 2026</span>
+          <span className="hero-top-center">
+            SYS.STATUS <b className="sig">NOMINAL</b>
           </span>
-          <span className="status status-live hero-rail-status">
-            Open to SDE, Full-Stack & AI roles
-          </span>
+          <span>INDIA / REMOTE</span>
         </div>
 
-        <div className="hero-grid">
+        <div className="hero-main">
           <div className="hero-copy">
+            <span className="kicker hero-kicker">{heroKicker}</span>
+
             <h1 className="hero-title">
               <span className="hero-mask">
                 <span className="hero-line">{heroHeadline.line1}</span>
               </span>
-              <span className="hero-mask has-field">
-                <span className="hero-line hero-line-outline">
-                  {line2Lead}
-                  <em>{line2Accent}</em>
-                  {line2Tail}
+              <span className="hero-mask">
+                <span className="hero-line hero-line-sig">
+                  {heroHeadline.line2}
+                  <span className="hero-caret" aria-hidden="true" />
                 </span>
               </span>
             </h1>
 
-            <p className="hero-intro hero-in" style={{ '--d': '0.66s' }}>
-              {heroIntro}
-            </p>
+            <p className="hero-intro">{heroIntro}</p>
 
-            <div className="hero-actions hero-in" style={{ '--d': '0.78s' }}>
+            <div className="btn-row hero-actions">
               <button className="btn btn-solid" onClick={() => scrollToSection('work')}>
-                Selected work <FiArrowDown size={14} />
+                Explore systems <FiArrowDown size={14} />
               </button>
               <a
-                className="btn btn-ghost"
+                className="btn"
                 href={personalInfo.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -61,43 +57,67 @@ export default function Hero({ scrollToSection, entered }) {
               </a>
             </div>
 
-            <ul className="hero-links hero-in" style={{ '--d': '0.9s' }}>
+            <ul className="hero-links mono-sm">
               <li>
                 <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
-                  <FiGithub size={15} /> GitHub
+                  <FiGithub size={14} /> GITHUB
                 </a>
               </li>
               <li>
                 <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">
-                  <FiLinkedin size={15} /> LinkedIn
+                  <FiLinkedin size={14} /> LINKEDIN
                 </a>
               </li>
               <li>
-                <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
+                <a href={`mailto:${personalInfo.email}`}>{personalInfo.email.toUpperCase()}</a>
               </li>
             </ul>
           </div>
 
-          <div className="hero-visual hero-in" style={{ '--d': '0.55s' }}>
-            <SystemMap />
-          </div>
+          <aside className="hero-side">
+            <div className="status-panel corners">
+              <div className="status-panel-head mono">
+                <span>OPERATOR STATUS</span>
+                <span className="dot dot-pulse" />
+              </div>
+              <dl className="sys-list">
+                {systemLine.map((row) => (
+                  <div className="sys-row" key={row.key}>
+                    <dt className="mono-sm">{row.key}</dt>
+                    <dd className="mono-sm">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="signal-strip">
+                <span className="mono-sm">LIVE SIGNAL</span>
+                <div className="waveform" aria-hidden="true">
+                  {WAVE.map((h, i) => (
+                    <span
+                      key={i}
+                      style={{ '--h': `${h}px`, '--d': `${i * 0.09}s` }}
+                    />
+                  ))}
+                </div>
+                <span className="mono-sm sig">24 Hz</span>
+              </div>
+            </div>
+
+            <div className="agent-slot corners">
+              <AgentAvatar />
+              <div className="agent-slot-meta">
+                <span className="mono-sm sig">AGENT-01</span>
+                <span className="mono-sm muted">3D BOT · IN PROGRESS</span>
+              </div>
+            </div>
+          </aside>
         </div>
 
-        <ul className="hero-proof hero-in" style={{ '--d': '1s' }}>
-          {PROOF.map((item) => (
-            <li key={item.label}>
-              <b>
-                <Counter value={item.value} run={entered} />
-              </b>
-              <span className="mono">{item.label}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="hero-foot hero-in" style={{ '--d': '1.1s' }}>
-          <span className="mono">B.Tech CSE · MAIT · class of 2028</span>
-          <span className="mono hero-foot-scroll">Scroll to inspect ↓</span>
-          <span className="mono">Portfolio — ed. 2026</span>
+        <div className="hero-bottom mono-sm">
+          <button onClick={() => scrollToSection('profile')}>SCROLL TO INSPECT ↓</button>
+          <span>
+            {String(projects.length).padStart(2, '0')} SYSTEMS · {String(liveCount).padStart(2, '0')} LIVE
+          </span>
+          <span>ED. 2026 / v2</span>
         </div>
       </div>
     </section>

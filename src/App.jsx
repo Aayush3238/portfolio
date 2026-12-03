@@ -1,21 +1,18 @@
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Nav from './components/Nav/Nav';
 import Hero from './components/Hero/Hero';
-import Projects from './components/Projects/Projects';
+import Ticker from './components/Ticker/Ticker';
 import Profile from './components/Profile/Profile';
+import Projects from './components/Projects/Projects';
 import Experience from './components/Experience/Experience';
 import Activity from './components/Activity/Activity';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 import ProjectPage from './components/ProjectPage/ProjectPage';
-import Preloader from './components/Preloader/Preloader';
 import ScrollProgress from './components/ScrollProgress/ScrollProgress';
-import Marquee from './components/Marquee/Marquee';
 import { projects } from './data/portfolioData';
 
-const Backdrop3D = lazy(() => import('./components/Backdrop3D/Backdrop3D'));
-
-const BASE_TITLE = 'Aayush Kumar | Full Stack Developer building AI-powered tools';
+const BASE_TITLE = 'Aayush Kumar — Full-Stack & AI Engineer | Human in the Loop';
 
 function parseRoute(hash) {
   const match = /^#\/project\/([a-z0-9-]+)/i.exec(hash || '');
@@ -29,12 +26,6 @@ function parseRoute(hash) {
 
 export default function App() {
   const [route, setRoute] = useState(() => parseRoute(window.location.hash));
-  const [entered, setEntered] = useState(false);
-  const handleEnter = useCallback(() => setEntered(true), []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('is-entered', entered);
-  }, [entered]);
 
   useEffect(() => {
     const onHashChange = () => setRoute(parseRoute(window.location.hash));
@@ -83,16 +74,12 @@ export default function App() {
         scroll();
       }
     },
-    [route.name, navigate]
+    [route.name, navigate],
   );
 
   return (
     <>
-      <Preloader onEnter={handleEnter} />
       <ScrollProgress />
-      <Suspense fallback={null}>
-        <Backdrop3D />
-      </Suspense>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -103,10 +90,10 @@ export default function App() {
           <ProjectPage project={route.project} navigate={navigate} />
         ) : (
           <>
-            <Hero scrollToSection={scrollToSection} entered={entered} />
-            <Projects navigate={navigate} />
-            <Marquee />
+            <Hero scrollToSection={scrollToSection} />
+            <Ticker />
             <Profile />
+            <Projects navigate={navigate} />
             <Experience />
             <Activity />
             <Contact />

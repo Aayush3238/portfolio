@@ -1,19 +1,12 @@
 .pv {
-  --pv-bg: var(--paper-soft);
-  --pv-line: rgba(12, 12, 13, 0.14);
-  --pv-strong: var(--line-strong);
+  --pv-bg: var(--panel);
+  --pv-line: rgba(244, 245, 247, 0.12);
+  --pv-strong: rgba(244, 245, 247, 0.28);
   --pv-text: var(--ink);
   background: var(--pv-bg);
-  border: 1px solid var(--pv-strong);
+  border: 1px solid var(--line-2);
   color: var(--pv-text);
   transition: border-color 0.35s var(--ease);
-}
-
-.stack-card .pv {
-  --pv-bg: #111114;
-  --pv-line: rgba(242, 238, 228, 0.16);
-  --pv-strong: rgba(242, 238, 228, 0.34);
-  --pv-text: var(--panel-text);
 }
 
 .pv-bar {
@@ -40,10 +33,6 @@
   color: var(--muted);
 }
 
-.stack-card .pv-bar-label {
-  color: var(--panel-muted);
-}
-
 .pv-body {
   padding: 16px;
   min-height: 196px;
@@ -57,7 +46,7 @@
 }
 
 .pv-line-accent {
-  background: var(--accent);
+  background: var(--sig);
 }
 
 .pv-indent {
@@ -93,7 +82,7 @@
   font-size: 0.55rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--sig);
   margin-bottom: 12px;
 }
 
@@ -124,7 +113,7 @@
   display: block;
   font-size: 0.52rem;
   letter-spacing: 0.18em;
-  color: var(--accent);
+  color: var(--sig);
   margin-bottom: 6px;
 }
 
@@ -171,7 +160,7 @@
 }
 
 .pv-log-ok {
-  color: var(--accent) !important;
+  color: var(--sig) !important;
 }
 
 /* ---------- marketplace ---------- */
@@ -217,7 +206,7 @@
 
 .pv-bubble-right {
   align-self: flex-end;
-  background: var(--accent);
+  background: var(--sig);
 }
 
 /* ---------- media ---------- */
@@ -240,7 +229,7 @@
 }
 
 .pv-grid-thumbs span.is-accent {
-  background: var(--accent);
+  background: var(--sig);
 }
 
 .pv-transforms {
@@ -260,8 +249,8 @@
 }
 
 .pv-chip-accent {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--sig);
+  color: var(--sig);
 }
 
 .pv-meter {
@@ -272,7 +261,7 @@
 .pv-meter span {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--sig);
 }
 
 /* ---------- csv ---------- */
@@ -301,7 +290,7 @@
 }
 
 .pv-th-accent {
-  background: var(--accent);
+  background: var(--sig);
 }
 
 .pv-td.is-skip {
@@ -323,7 +312,7 @@
 }
 
 .pv-batch-row.is-run {
-  border-color: var(--accent);
+  border-color: var(--sig);
 }
 
 @media (max-width: 520px) {
