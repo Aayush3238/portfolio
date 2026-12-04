@@ -3,28 +3,24 @@ import { personalInfo } from '../../data/portfolioData';
 import './Nav.css';
 
 const LINKS = [
-  { id: 'profile', num: '01', label: 'PROFILE' },
-  { id: 'work', num: '02', label: 'SYSTEMS' },
-  { id: 'log', num: '03', label: 'LOG' },
-  { id: 'signals', num: '04', label: 'ACTIVITY' },
-  { id: 'contact', num: '05', label: 'SIGNAL' },
+  { id: 'profile', num: '01', label: 'Profile' },
+  { id: 'work', num: '02', label: 'Systems' },
+  { id: 'log', num: '03', label: 'Log' },
+  { id: 'signals', num: '04', label: 'Activity' },
+  { id: 'contact', num: '05', label: 'Contact' },
 ];
 
 export default function Nav({ route, scrollToSection }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
+  useEffect(() => setOpen(false), [route.name]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const onResize = () => {
+      if (window.innerWidth > 1080) setOpen(false);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [route.name]);
-
   useEffect(() => {
     document.body.classList.toggle('nav-open', open);
     return () => document.body.classList.remove('nav-open');
@@ -37,32 +33,26 @@ export default function Nav({ route, scrollToSection }) {
 
   return (
     <>
-      <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
+      <header className="nav">
         <div className="nav-inner container">
           <button className="brand" onClick={() => go('top')} aria-label="Back to top">
-            <span className="brand-mark">
-              AK<span className="brand-slash">//</span>
-            </span>
-            <span className="brand-text">
-              <b>AAYUSH KUMAR</b>
-              <small>FULL-STACK / AI ENGINEER</small>
-            </span>
+            <span className="brand-name">Aayush Kumar</span>
+            <span className="brand-rule" />
+            <span className="brand-role mono-sm">Full-stack / AI engineer</span>
           </button>
 
           <nav className="nav-links" aria-label="Primary">
             {LINKS.map((link) => (
               <button className="nav-link" key={link.id} onClick={() => go(link.id)}>
-                <span className="nav-link-num">{link.num}</span>
                 {link.label}
               </button>
             ))}
           </nav>
 
           <div className="nav-right">
-            <a className="nav-available" href={`mailto:${personalInfo.email}`}>
-              <span className="dot dot-pulse" />
-              AVAILABLE FOR WORK
-            </a>
+            <span className="nav-available mono-sm">
+              <span className="nav-dot" /> Open to work
+            </span>
             <button
               className={`nav-toggle ${open ? 'is-open' : ''}`}
               onClick={() => setOpen((v) => !v)}
@@ -77,11 +67,11 @@ export default function Nav({ route, scrollToSection }) {
       </header>
 
       <div className={`nav-mobile ${open ? 'is-open' : ''}`}>
-        <div className="nav-mobile-inner">
-          <span className="mono muted">INDEX / 001—005</span>
+        <div className="nav-mobile-inner container">
+          <span className="mono muted">Index / 001—005</span>
           {LINKS.map((link) => (
             <button className="nav-mobile-link" key={link.id} onClick={() => go(link.id)}>
-              <span className="mono sig">{link.num}</span>
+              <span className="mono rust">{link.num}</span>
               {link.label}
             </button>
           ))}

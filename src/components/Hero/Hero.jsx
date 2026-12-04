@@ -1,16 +1,16 @@
-import { FiArrowDown, FiArrowUpRight, FiGithub, FiLinkedin } from 'react-icons/fi';
+import { FiArrowDown, FiArrowUpRight } from 'react-icons/fi';
 import {
   heroHeadline,
   heroIntro,
   heroKicker,
+  heroFacts,
+  marqueeTech,
   personalInfo,
-  systemLine,
   projects,
 } from '../../data/portfolioData';
 import AgentAvatar from '../AgentAvatar/AgentAvatar';
 import './Hero.css';
 
-const WAVE = [8, 14, 22, 11, 28, 17, 34, 13, 24, 9, 19, 30, 12, 21, 7];
 const liveCount = projects.filter((p) => p.status === 'Live').length;
 
 export default function Hero({ scrollToSection }) {
@@ -18,34 +18,24 @@ export default function Hero({ scrollToSection }) {
     <section className="hero" id="top">
       <div className="container hero-inner">
         <div className="hero-top mono">
-          <span>PORTFOLIO / 2026</span>
-          <span className="hero-top-center">
-            SYS.STATUS <b className="sig">NOMINAL</b>
-          </span>
-          <span>INDIA / REMOTE</span>
+          <span>Portfolio / 2026</span>
+          <span>{personalInfo.location}</span>
         </div>
 
         <div className="hero-main">
           <div className="hero-copy">
-            <span className="kicker hero-kicker">{heroKicker}</span>
+            <span className="eyebrow hero-eyebrow">{heroKicker}</span>
 
             <h1 className="hero-title">
-              <span className="hero-mask">
-                <span className="hero-line">{heroHeadline.line1}</span>
-              </span>
-              <span className="hero-mask">
-                <span className="hero-line hero-line-sig">
-                  {heroHeadline.line2}
-                  <span className="hero-caret" aria-hidden="true" />
-                </span>
-              </span>
+              <span className="hero-line">{heroHeadline.line1}</span>
+              <span className="hero-line hero-line-italic">{heroHeadline.line2}</span>
             </h1>
 
             <p className="hero-intro">{heroIntro}</p>
 
             <div className="btn-row hero-actions">
               <button className="btn btn-solid" onClick={() => scrollToSection('work')}>
-                Explore systems <FiArrowDown size={14} />
+                See the work <FiArrowDown size={15} />
               </button>
               <a
                 className="btn"
@@ -53,71 +43,54 @@ export default function Hero({ scrollToSection }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Résumé <FiArrowUpRight size={14} />
+                Résumé <FiArrowUpRight size={15} />
               </a>
             </div>
 
             <ul className="hero-links mono-sm">
               <li>
                 <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
-                  <FiGithub size={14} /> GITHUB
+                  GitHub ↗
                 </a>
               </li>
               <li>
                 <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">
-                  <FiLinkedin size={14} /> LINKEDIN
+                  LinkedIn ↗
                 </a>
               </li>
               <li>
-                <a href={`mailto:${personalInfo.email}`}>{personalInfo.email.toUpperCase()}</a>
+                <a href={`mailto:${personalInfo.email}`}>{personalInfo.email} ↗</a>
               </li>
             </ul>
           </div>
 
-          <aside className="hero-side">
-            <div className="status-panel corners">
-              <div className="status-panel-head mono">
-                <span>OPERATOR STATUS</span>
-                <span className="dot dot-pulse" />
-              </div>
-              <dl className="sys-list">
-                {systemLine.map((row) => (
-                  <div className="sys-row" key={row.key}>
-                    <dt className="mono-sm">{row.key}</dt>
-                    <dd className="mono-sm">{row.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="signal-strip">
-                <span className="mono-sm">LIVE SIGNAL</span>
-                <div className="waveform" aria-hidden="true">
-                  {WAVE.map((h, i) => (
-                    <span
-                      key={i}
-                      style={{ '--h': `${h}px`, '--d': `${i * 0.09}s` }}
-                    />
-                  ))}
+          <aside className="hero-aside">
+            <span className="mono muted hero-aside-label">A few facts first</span>
+            <dl className="hero-facts">
+              {heroFacts.map((fact) => (
+                <div className="hero-fact" key={fact.key}>
+                  <dt className="mono-sm muted">{fact.key}</dt>
+                  <dd>{fact.value}</dd>
                 </div>
-                <span className="mono-sm sig">24 Hz</span>
-              </div>
-            </div>
+              ))}
+            </dl>
 
-            <div className="agent-slot corners">
+            <div className="hero-note">
               <AgentAvatar />
-              <div className="agent-slot-meta">
-                <span className="mono-sm sig">AGENT-01</span>
-                <span className="mono-sm muted">3D BOT · IN PROGRESS</span>
+              <div>
+                <span className="mono-sm rust">AGENT-01</span>
+                <p>A 3D version of me is on the way.</p>
               </div>
             </div>
           </aside>
         </div>
 
-        <div className="hero-bottom mono-sm">
-          <button onClick={() => scrollToSection('profile')}>SCROLL TO INSPECT ↓</button>
+        <div className="hero-foot mono-sm">
+          <button onClick={() => scrollToSection('profile')}>Read on ↓</button>
+          <span className="hero-tools">{marqueeTech.slice(0, 4).join(' · ')}</span>
           <span>
-            {String(projects.length).padStart(2, '0')} SYSTEMS · {String(liveCount).padStart(2, '0')} LIVE
+            {String(projects.length).padStart(2, '0')} systems / {String(liveCount).padStart(2, '0')} live
           </span>
-          <span>ED. 2026 / v2</span>
         </div>
       </div>
     </section>

@@ -27,21 +27,21 @@ export const personalInfo = {
 };
 
 export const heroHeadline = {
-  line1: 'HUMAN IN',
-  line2: 'THE LOOP.',
+  line1: 'A human in',
+  line2: 'the loop.',
 };
 
 export const heroIntro = `I'm Aayush Kumar — a full-stack engineer building generative and agentic systems that survive contact with real users. SDE intern at Nexera and a computer science student at MAIT, class of 2028.`;
 
-export const heroKicker = 'OPERATOR PROFILE / 001';
+export const heroKicker = 'PORTFOLIO / 2026 — OPERATOR 001';
 
-export const systemLine = [
-  { key: 'ID', value: 'AAYUSH_KUMAR' },
-  { key: 'ROLE', value: 'FULL-STACK / AI ENGINEER' },
-  { key: 'STATUS', value: 'ONLINE · OPEN TO WORK' },
-  { key: 'CURRENT', value: 'SDE INTERN @ NEXERA' },
-  { key: 'FOCUS', value: 'GENAI · AGENTIC SYSTEMS' },
-  { key: 'LOC', value: 'INDIA / REMOTE' },
+export const heroFacts = [
+  { key: 'NAME', value: 'Aayush Kumar' },
+  { key: 'WORK', value: 'SDE intern, Nexera' },
+  { key: 'STUDY', value: 'B.Tech CSE · MAIT · 2028' },
+  { key: 'FOCUS', value: 'Generative & agentic systems' },
+  { key: 'BASE', value: 'India · remote' },
+  { key: 'OPEN TO', value: 'SDE, full-stack & AI roles' },
 ];
 
 export const marqueeTech = [

@@ -1,33 +1,37 @@
-# Portfolio — Signal Console (v2)
+# Portfolio — Humanist Editorial (v3)
 
-A complete redesign of Aayush Kumar's portfolio. The old "editorial paper / vermilion" theme was
-replaced by an industrial **signal console**: near-black instrument panels, hairline technical
-grid, one acid-lime signal colour, oversized Space Grotesk type, and a human-in-the-loop narrative
-that frames the site as an operator console for generative and agentic AI work.
+The third iteration moves away from the dark-neon "AI portfolio" look entirely. Research into
+award-winning portfolios (Huy Phan, G. Colombel, Neutomni, Nan Yu, and the 2026 Awwwards/Arche
+round-ups) converged on a very different visual language:
 
-## Design directions explored
+- **Warm paper** (`#f4f0e7`) instead of near-black
+- **One expressive serif** (Instrument Serif) instead of a generic grotesk
+- **Rust red** (`#b23a22`) instead of lime/cyan/purple neon
+- **Editorial composition** — ruled columns, big faint type, generous margins — instead of
+  telemetry panels, grid backgrounds and three-card feature rows
 
-- **A — Signal Console** (chosen): dark instrument panel, mono telemetry, acid lime `#c6ff4a`.
-- **B — Blueprint**: navy drafting grid and cyan annotations.
-- **C — Editorial Brutalist**: bone paper, oversized type, vermilion ink.
+The GenAI / Agentic AI content and the AGENT-01 3D bot from v2 are retained, now presented as an
+editorial note and a dark "plate" inset rather than a console panel.
 
-Explorations live in Stitch: [Signal Console canvas](https://stitch.google.com/projects/1326227411495039381).
+## Direction history
+
+- v1 — Editorial Paper / Vermilion
+- v2 — Signal Console (dark + lime): rejected as too close to the generic AI-template look
+- **v3 — Humanist Editorial / Rust on paper** (current)
 
 ## Where to edit things
 
-- **All content** — `src/data/portfolioData.js` (bio, AI disciplines, projects, log, socials,
-  availability, marquee tooling).
-- **Design tokens and shared styles** — `src/index.css`.
-- **Sections** — `src/components/<Section>/` (each has its own CSS).
-- **SEO / prerendered crawler content** — `vite.config.js`.
-- **Page shell, routing and section order** — `src/App.jsx`.
+- **All content** — `src/data/portfolioData.js`
+- **Design tokens and shared styles** — `src/index.css`
+- **Sections** — `src/components/<Section>/` (each has its own CSS)
+- **SEO / prerendered crawler content** — `vite.config.js`
+- **Page shell, routing and section order** — `src/App.jsx`
 
 ## The 3D bot
 
-`src/components/AgentBot3D/AgentBot3D.jsx` is a live, wireframe prototype of **AGENT-01** (React
-Three Fiber + drei). It loads lazily only when the agent bay nears the viewport, with
-`AgentAvatar` (SVG) as the fallback. Replace `AgentBot3D` with the full avatar model when ready;
-`src/data/portfolioData.js` holds the `agentNote` copy.
+`src/components/AgentBot3D/AgentBot3D.jsx` is a wireframe prototype of **AGENT-01** (React Three
+Fiber + drei), lazily loaded when its section nears the viewport. Replace it with the full avatar
+model when ready. `AgentAvatar` is the SVG fallback.
 
 ## Commands
 

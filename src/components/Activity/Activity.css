@@ -1,20 +1,19 @@
 .signal {
-  background: linear-gradient(180deg, var(--bg-deep), #0b0d10);
+  background: var(--paper-soft);
 }
 
 .signal-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(30px, 5vw, 76px);
 }
 
 .signal-card {
   display: flex;
   flex-direction: column;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 24px;
   min-width: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule-strong);
 }
 
 .signal-card-head {
@@ -22,8 +21,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
   color: var(--ink);
 }
 
@@ -33,35 +32,37 @@
   gap: 9px;
 }
 
+.signal-card-head svg {
+  color: var(--rust);
+}
+
 .signal-card-head a {
   color: var(--muted);
   transition: color 0.25s var(--ease);
 }
 
 .signal-card-head a:hover {
-  color: var(--sig);
+  color: var(--rust);
 }
 
 .signal-chart {
-  margin-top: 22px;
+  margin-top: 24px;
   overflow-x: auto;
   padding-bottom: 6px;
 }
 
 .signal-chart img {
   width: 100%;
-  min-width: 600px;
+  min-width: 560px;
   height: auto;
-  opacity: 0.85;
 }
 
 .signal-streak {
-  margin-top: 16px;
+  margin-top: 18px;
   display: grid;
   place-items: center;
-  background: var(--bg-deep);
-  border: 1px solid var(--line);
-  padding: 10px;
+  background: var(--paper-deep);
+  padding: 18px;
 }
 
 .signal-streak img {
@@ -78,9 +79,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px 34px;
-  margin-top: 42px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
 }
 
 @media (max-width: 900px) {

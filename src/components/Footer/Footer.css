@@ -1,6 +1,6 @@
 .footer {
-  border-top: 1px solid var(--line-2);
-  background: var(--bg-deep);
+  border-top: 1px solid var(--rule-strong);
+  background: var(--paper);
 }
 
 .footer-inner {
@@ -8,8 +8,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding-top: 26px;
-  padding-bottom: 26px;
+  padding-top: 28px;
+  padding-bottom: 28px;
   color: var(--muted);
 }
 
@@ -19,7 +19,7 @@
 }
 
 .footer button:hover {
-  color: var(--sig);
+  color: var(--rust);
 }
 
 @media (max-width: 760px) {

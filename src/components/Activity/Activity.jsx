@@ -17,7 +17,7 @@ export default function Activity() {
               <b>04</b> / ACTIVITY
             </div>
             <h2 className="section-title">
-              Signals from <em>the terminal.</em>
+              Signals from <em>the workbench.</em>
             </h2>
           </div>
           <p className="section-note">

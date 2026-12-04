@@ -1,6 +1,5 @@
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import { projects } from '../../data/portfolioData';
-import ProjectVisual from '../ProjectVisual/ProjectVisual';
 import Reveal from '../Reveal/Reveal';
 import './ProjectPage.css';
 
@@ -68,8 +67,11 @@ export default function ProjectPage({ project, navigate }) {
           </div>
         )}
 
-        <Reveal className="case-visual">
-          <ProjectVisual variant={project.visual} />
+        <Reveal className="case-band">
+          <span className="mono">
+            {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')} — {project.year}
+          </span>
+          <span className="case-band-title">{project.title}</span>
         </Reveal>
 
         <div className="case-grid">

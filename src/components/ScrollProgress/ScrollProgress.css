@@ -4,8 +4,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--sig);
+  background: var(--rust);
   transform-origin: 0 50%;
   z-index: 200;
-  box-shadow: 0 0 12px rgba(198, 255, 74, 0.45);
 }
