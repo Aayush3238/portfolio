@@ -17,7 +17,7 @@
   --paper-deep: #ece6da;
   --paper-soft: #f8f5ee;
   --ink: #171512;
-  --ink-2: #4c4740;
+  --ink-2: #38342e;
   --muted: #7c756a;
   --rule: rgba(23, 21, 18, 0.16);
   --rule-strong: rgba(23, 21, 18, 0.38);
@@ -52,7 +52,7 @@ body {
   color: var(--ink-2);
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.62;
   font-weight: 400;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -161,7 +161,7 @@ button {
 
 .section {
   position: relative;
-  padding: clamp(88px, 11vw, 170px) 0;
+  padding: clamp(64px, 7vw, 112px) 0;
 }
 
 .section + .section {
@@ -255,13 +255,13 @@ button {
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--rule);
+  background: linear-gradient(to right, var(--rust) 0 12%, var(--rule) 12%);
 }
 
 .section-title {
   font-size: clamp(2.7rem, 5.6vw, 5.2rem);
-  margin-top: 26px;
-  max-width: 18ch;
+  margin-top: 18px;
+  max-width: 22ch;
 }
 
 .section-title em {
@@ -279,9 +279,9 @@ button {
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: clamp(36px, 7vw, 110px);
+  gap: clamp(36px, 6vw, 94px);
   align-items: end;
-  padding-bottom: clamp(52px, 7vw, 96px);
+  padding-bottom: clamp(36px, 4vw, 64px);
 }
 
 /* ---------- controls ---------- */

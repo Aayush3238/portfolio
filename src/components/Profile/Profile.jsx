@@ -7,6 +7,7 @@ import {
   education,
   experience,
   principles,
+  skillGroups,
   agentNote,
 } from '../../data/portfolioData';
 import Reveal from '../Reveal/Reveal';
@@ -133,6 +134,18 @@ export default function Profile() {
                   <p>{item.proof}</p>
                 </div>
               </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <div className="toolkit">
+          <span className="mono muted">Toolkit / 004</span>
+          <div className="toolkit-grid">
+            {skillGroups.map((group) => (
+              <div className="toolkit-col" key={group.id}>
+                <h4>{group.title}</h4>
+                <p>{group.items.join(' · ')}</p>
+              </div>
             ))}
           </div>
         </div>

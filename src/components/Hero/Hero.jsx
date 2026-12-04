@@ -7,11 +7,13 @@ import {
   marqueeTech,
   personalInfo,
   projects,
+  education,
 } from '../../data/portfolioData';
 import AgentAvatar from '../AgentAvatar/AgentAvatar';
 import './Hero.css';
 
 const liveCount = projects.filter((p) => p.status === 'Live').length;
+const cgpa = education[0]?.detail?.match(/[\d.]+/)?.[0] ?? '';
 
 export default function Hero({ scrollToSection }) {
   return (
@@ -46,6 +48,21 @@ export default function Hero({ scrollToSection }) {
                 Résumé <FiArrowUpRight size={15} />
               </a>
             </div>
+
+            <ul className="hero-stats">
+              <li>
+                <b>{String(liveCount).padStart(2, '0')}</b>
+                <span className="mono-sm">products in production</span>
+              </li>
+              <li>
+                <b>{String(projects.length).padStart(2, '0')}</b>
+                <span className="mono-sm">systems documented</span>
+              </li>
+              <li>
+                <b>{cgpa}</b>
+                <span className="mono-sm">B.Tech CGPA</span>
+              </li>
+            </ul>
 
             <ul className="hero-links mono-sm">
               <li>

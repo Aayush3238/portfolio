@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Nav from './components/Nav/Nav';
 import Hero from './components/Hero/Hero';
+import Now from './components/Now/Now';
 import Profile from './components/Profile/Profile';
 import Projects from './components/Projects/Projects';
 import Experience from './components/Experience/Experience';
@@ -90,6 +91,7 @@ export default function App() {
         ) : (
           <>
             <Hero scrollToSection={scrollToSection} />
+            <Now />
             <Profile />
             <Projects navigate={navigate} />
             <Experience />

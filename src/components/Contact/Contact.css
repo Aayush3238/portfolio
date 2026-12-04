@@ -4,8 +4,8 @@
 
 .contact-title {
   margin-top: 28px;
-  font-size: clamp(3.4rem, 9vw, 9rem);
-  line-height: 0.94;
+  font-size: clamp(3.4rem, 8.4vw, 8rem);
+  line-height: 0.92;
   letter-spacing: -0.04em;
 }
 
@@ -25,8 +25,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
   gap: clamp(40px, 7vw, 110px);
-  margin-top: clamp(60px, 8vw, 110px);
-  padding-top: clamp(40px, 5vw, 64px);
+  margin-top: clamp(40px, 5vw, 70px);
+  padding-top: clamp(32px, 4vw, 50px);
   border-top: 1px solid var(--rule-strong);
 }
 
